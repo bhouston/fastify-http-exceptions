@@ -12,6 +12,7 @@ export abstract class HTTPException extends Error {
     super(message, options);
     this.message = message;
     this.name = new.target.name;
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- V8-only; absent in other JavaScript engines
     if (Error.captureStackTrace) {
       Error.captureStackTrace(this, new.target);
     }
@@ -352,7 +353,7 @@ export const isHTTPException = (error: unknown): error is HTTPException => {
     return true;
   }
 
-  if ((error as { isHTTPException?: unknown })?.isHTTPException === true) {
+  if ((error as { isHTTPException?: unknown } | null | undefined)?.isHTTPException === true) {
     return true;
   }
 
