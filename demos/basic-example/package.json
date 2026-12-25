@@ -14,7 +14,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitest/ui": "^5.0.5"
+    "@vitest/ui": "^5.1.2"
   },
   "src": "src/index.ts"
 }
