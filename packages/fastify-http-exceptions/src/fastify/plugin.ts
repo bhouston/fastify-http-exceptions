@@ -33,6 +33,7 @@ const fastifyHttpExceptionsPlugin: FastifyPluginCallback<FastifyHttpExceptionsOp
       fastify.log.error({ err: error }, 'Unhandled error in fastify-http-exceptions');
     }
 
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- guard for instances without a previous handler, whatever the types say
     if (existingErrorHandler) {
       return existingErrorHandler(error, request, reply);
     }

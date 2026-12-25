@@ -1,3 +1,4 @@
+import type { FastifyReply } from 'fastify';
 import { describe, expect, it, vi } from 'vitest';
 import {
   BadGatewayException,
@@ -144,7 +145,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -159,7 +160,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -174,7 +175,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -189,7 +190,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -204,7 +205,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -218,7 +219,7 @@ describe('httpException', () => {
       const exception = new TemporaryRedirectException('https://example.com');
       const reply = {
         redirect: (_url: string, _statusCode?: number) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const redirectSpy = vi.spyOn(reply, 'redirect' as never);
 
       httpExceptionToResponse(exception, reply);
@@ -230,7 +231,7 @@ describe('httpException', () => {
       const exception = new PermanentRedirectException('https://example.com');
       const reply = {
         redirect: (_url: string, _statusCode?: number) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const redirectSpy = vi.spyOn(reply, 'redirect' as never);
 
       httpExceptionToResponse(exception, reply);
@@ -513,7 +514,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
@@ -528,7 +529,7 @@ describe('httpException', () => {
       const reply = {
         code: (_statusCode: number) => reply,
         send: (_body: unknown) => reply,
-      } as unknown as import('fastify').FastifyReply;
+      } as unknown as FastifyReply;
       const codeSpy = vi.spyOn(reply, 'code');
       const sendSpy = vi.spyOn(reply, 'send');
 
